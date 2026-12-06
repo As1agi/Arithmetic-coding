@@ -4,9 +4,9 @@ import "testing"
 
 func TestLoopWordsCarriesLastWordAcrossLines(t *testing.T) {
 	model := probability{}
-
-	previousWord := loopWords([]string{"first", "second"}, model, "")
-	previousWord = loopWords([]string{"third"}, model, previousWord)
+	unique := 0
+	previousWord := loopWords([]string{"first", "second"}, model, "", &unique)
+	previousWord = loopWords([]string{"third"}, model, previousWord, &unique)
 
 	if got := model["first"]["second"]; got != 1 {
 		t.Errorf("frequency of first -> second = %v, want 1", got)
