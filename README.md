@@ -4,11 +4,18 @@ This is an experimental arithmetic encoder I built during a weekend sprint to ex
 
 Yes, AI-assisted development was involved, but I did the research, architectural thinking, experimentation and a good chunk of the implementation myself.
 
+Refference Sources:
+https://medium.com/@roselyn.crsstm/arithmetic-coding-854ce46b2e22
+https://github.com/WangXuan95/LLMA
+https://github.com/WangXuan95/LLMA/blob/main/LLMA.py
+https://github.com/saurabhmathur96/gutenberg-stories/blob/master/bookshelf/processed
+
+
 **This is NOT a production-grade compressor. It's an experimental learning project. Use it at your own risk!**
 
 ## Architecture Overview
 
-![Compressor Architecture](doc/image.png)
+![Compressor Architecture](Docs/image.png)
 
 ## Testing
 
