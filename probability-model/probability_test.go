@@ -1,0 +1,20 @@
+package probability
+
+import "testing"
+
+func TestLoopWordsCarriesLastWordAcrossLines(t *testing.T) {
+	model := probability{}
+
+	previousWord := loopWords([]string{"first", "second"}, model, "")
+	previousWord = loopWords([]string{"third"}, model, previousWord)
+
+	if got := model["first"]["second"]; got != 1 {
+		t.Errorf("frequency of first -> second = %v, want 1", got)
+	}
+	if got := model["second"]["third"]; got != 1 {
+		t.Errorf("frequency of second -> third = %v, want 1", got)
+	}
+	if _, ok := model["third"]; !ok {
+		t.Error("last word was not added to the model")
+	}
+}

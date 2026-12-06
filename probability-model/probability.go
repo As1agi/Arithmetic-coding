@@ -3,7 +3,6 @@ package probability
 import (
 	"bufio"
 	"encoding/json"
-	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -66,10 +65,11 @@ func readFileLines(path string, model probability) error {
 	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
+	previousWord := ""
 	for scanner.Scan() {
-		fmt.Println(scanner.Text())
-		lineStrings := strings.Split(scanner.Text(), " ")
-		LoopLine(lineStrings, model)
+		//fmt.Println(scanner.Text())
+		lineWords := strings.Fields(scanner.Text())
+		previousWord = loopWords(lineWords, model, previousWord)
 	}
 
 	return scanner.Err()
@@ -77,25 +77,18 @@ func readFileLines(path string, model probability) error {
 
 // loop through words in the line add update the bigram frequency model
 func LoopLine(line []string, model probability) {
-	//loop through strings in the line and add them to the model
-	len := len(line)
-	var nextString string
-	for curr, word := range line {
-		if curr+1 < len {
-			nextString = line[curr+1]
-		} else {
-			nextString = ""
-		}
+	loopWords(line, model, "")
+}
 
+func loopWords(words []string, model probability, previousWord string) string {
+	for _, word := range words {
 		if _, ok := model[word]; !ok {
-			//add value to the map
 			model[word] = make(map[string]float64, 1000)
 		}
-		//add the next word to the map and increase the frequency by one
-		//check if next string is not empty or EOF/EOL
-		if nextString != "" {
-			model[word][nextString] += 1
+		if previousWord != "" {
+			model[previousWord][word] += 1
 		}
-
+		previousWord = word
 	}
+	return previousWord
 }
