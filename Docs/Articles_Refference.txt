@@ -1,0 +1,3 @@
+https://medium.com/@roselyn.crsstm/arithmetic-coding-854ce46b2e22
+https://github.com/WangXuan95/LLMA
+https://github.com/WangXuan95/LLMA/blob/main/LLMA.py
